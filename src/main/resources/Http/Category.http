@@ -1,0 +1,17 @@
+@baseUrl=http://localhost:8080/api/categories
+
+### Create
+POST {{baseUrl}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Test 2",
+    "description": "Testing 002"
+}
+
+### Find All
+GET {{baseUrl}}
+
+### Find by Id
+GET {{baseUrl}}/2

@@ -1,0 +1,22 @@
+@baseUrl=http://localhost:8080/api/tickets
+
+
+### Create
+POST {{baseUrl}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "title": "Test",
+    "description": "Testing 002",
+    "reporterName": "Doe",
+    "reporterEmail": "Doe@example.com",
+    "categoryId": 2,
+    "priority": "HIGH"
+}
+
+### Find All
+GET {{baseUrl}}
+
+### Find by Id
+GET {{baseUrl}}/2
