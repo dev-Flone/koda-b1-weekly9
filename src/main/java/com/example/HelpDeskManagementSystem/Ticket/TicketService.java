@@ -1,6 +1,5 @@
 package com.example.HelpDeskManagementSystem.Ticket;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -11,21 +10,15 @@ import com.example.HelpDeskManagementSystem.Category.CategoryRepository;
 import com.example.HelpDeskManagementSystem.Exceptions.ResourceNotFoundException;
 import com.example.HelpDeskManagementSystem.Mapper.TicketMapper;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class TicketService {
 
     private final TicketRepository ticketRepository;
     private final CategoryRepository categoryRepository;
-    TicketMapper mapper;
-
-    public TicketService(
-            TicketRepository ticketRepository,
-            CategoryRepository categoryRepository,
-            TicketMapper mapper) {
-        this.ticketRepository = ticketRepository;
-        this.categoryRepository = categoryRepository;
-        this.mapper = mapper;
-    }
+    private final TicketMapper mapper;
 
     // Create
     public TicketResponse createTicket(CreateTicketRequest request) {
@@ -35,7 +28,6 @@ public class TicketService {
         Tickets ticket = mapper.toEntity(request, category);
 
         ticket.setReportNumber(generateReportNumber());
-        ticket.setCreatedAt(LocalDateTime.now());
 
         Tickets saveTicket = ticketRepository.save(ticket);
 
@@ -56,7 +48,7 @@ public class TicketService {
     // Find By Report Number
     public TicketResponse findByReportNumber(String reportNumber) {
 
-        Tickets ticket = ticketRepository.findReportNumber(reportNumber).orElseThrow(
+        Tickets ticket = ticketRepository.findByReportNumber(reportNumber).orElseThrow(
                 () -> new ResourceNotFoundException("Ticket not found with report number " + reportNumber));
 
         return mapper.toResponse(ticket);

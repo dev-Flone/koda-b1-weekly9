@@ -9,7 +9,7 @@ public interface TicketRepository {
 
     Optional<Tickets> findById(Long id);
 
-    Optional<Tickets> findReportNumber(String reportNumber);
+    Optional<Tickets> findByReportNumber(String reportNumber);
 
     List<Tickets> findAll();
 

@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/categories")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class CategoryController {
 
     private final CategoryService service;
@@ -43,7 +43,7 @@ public class CategoryController {
 
     // Find By Id
     @GetMapping("/{id}")
-    public ResponseEntity<CategoryResponse> findById(@PathVariable long id) {
+    public ResponseEntity<CategoryResponse> findById(@PathVariable Long id) {
 
         return ResponseEntity.ok(service.findCategoryById(id));
 

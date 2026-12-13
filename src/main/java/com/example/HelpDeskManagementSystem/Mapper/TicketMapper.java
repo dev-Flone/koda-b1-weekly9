@@ -9,15 +9,13 @@ import com.example.HelpDeskManagementSystem.Ticket.TicketStatus;
 import com.example.HelpDeskManagementSystem.Ticket.Tickets;
 import com.example.HelpDeskManagementSystem.Ticket.UpdateTicketRequest;
 
+import lombok.RequiredArgsConstructor;
+
 @Component
+@RequiredArgsConstructor
 public class TicketMapper {
 
     private final CategoryMapper categoryMapper;
-
-    public TicketMapper(CategoryMapper categoryMapper) {
-
-        this.categoryMapper = categoryMapper;
-    }
 
     public Tickets toEntity(CreateTicketRequest request, Category category) {
 

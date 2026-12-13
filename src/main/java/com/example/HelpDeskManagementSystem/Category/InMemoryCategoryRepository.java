@@ -3,12 +3,19 @@ package com.example.HelpDeskManagementSystem.Category;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentNavigableMap;
 import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Repository;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Repository
 public class InMemoryCategoryRepository implements CategoryRepository {
 
@@ -17,17 +24,43 @@ public class InMemoryCategoryRepository implements CategoryRepository {
                     1L, new Category(1L, "TEST", "Testing 001"),
                     2L, new Category(2L, "TEST 2", "Testing 002")));
 
-    private Long nextId = 1L;
+    private final AtomicLong lastId = new AtomicLong(categories.lastKey());
+
+    @PostConstruct
+    public void initialize() {
+        log.info("Category repository initialized with {} category", categories.size());
+    }
+
+    @PreDestroy
+    public void shutdown() {
+        log.info("Category repository shutting down");
+    }
 
     @Override
-    public Category save(Category category) {
+    public synchronized Category save(Category category) {
+
+        String normalizedName = normalize(category.getName());
+
+        boolean duplicate = categories.values()
+                .stream()
+                .anyMatch(exists -> !Objects.equals(exists.getId(), category.getId())
+                        && normalize(exists.getName()).equalsIgnoreCase(normalizedName));
+
+        if (duplicate)
+            throw new IllegalArgumentException("Category already exists: " + normalizedName);
+
+        category.setName(normalizedName);
+
         if (category.getId() == null) {
-            category.setId(nextId++);
+            category.setId(lastId.incrementAndGet());
+        } else {
+            lastId.accumulateAndGet(category.getId(), Math::max);
         }
 
         categories.put(category.getId(), category);
 
         return category;
+
     }
 
     @Override
@@ -42,16 +75,23 @@ public class InMemoryCategoryRepository implements CategoryRepository {
 
     @Override
     public boolean existsByName(String name) {
+
+        String normalizedName = normalize(name);
+
         return categories.values()
                 .stream()
-                .anyMatch(category -> category.getName().equalsIgnoreCase(name));
+                .anyMatch(category -> category.getName().equalsIgnoreCase(normalizedName));
     }
 
     @Override
     public boolean existsByNameAndIdNot(String name, Long id) {
+
+        String normalizeName = normalize(name);
+
         return categories.values()
                 .stream()
-                .anyMatch(category -> !category.getId().equals(id) && category.getName().equalsIgnoreCase(name.trim()));
+                .anyMatch(
+                        category -> !category.getId().equals(id) && category.getName().equalsIgnoreCase(normalizeName));
     }
 
     @Override
@@ -59,4 +99,8 @@ public class InMemoryCategoryRepository implements CategoryRepository {
         categories.remove(id);
     }
 
+    // Helper
+    private String normalize(String name) {
+        return name == null ? "" : name.trim();
+    }
 }

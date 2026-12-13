@@ -8,17 +8,17 @@ import jakarta.validation.constraints.Size;
 
 public record CreateTicketRequest(
 
-                @NotBlank @Size(max = 120) String title,
+        @NotBlank(message = "Title is required") @Size(max = 120, message = "Maximum characters is 120") String title,
 
-                @NotBlank @Size(max = 2000) String description,
+        @NotBlank(message = "Description is required") @Size(max = 2000) String description,
 
-                @NotBlank @Size(max = 100) String reporterName,
+        @NotBlank(message = "Resporter name cannot be empty") @Size(max = 100) String reporterName,
 
-                @NotBlank @Email String reporterEmail,
+        @NotBlank(message = "Reporter email cannot be empty") @Email(message = "Invalid format") @Size(max = 254, message = "Maximun characters is 245") String reporterEmail,
 
-                @NotNull @Positive Long categoryId,
+        @NotNull(message = "Category Id is required") @Positive(message = "Category ID must be positive") Long categoryId,
 
-                @NotNull Priority priority
+        @NotNull(message = "Priority is Required") Priority priority
 
 ) {
 }

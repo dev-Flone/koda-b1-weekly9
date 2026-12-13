@@ -5,9 +5,9 @@ import jakarta.validation.constraints.Size;
 
 public record UpdateCategoryRequest(
 
-        @NotBlank @Size(max = 100) String name,
+                @NotBlank(message = "Name is required") @Size(max = 100, message = "Maximum characters is 100") String name,
 
-        @Size(max = 500) String description
+                @Size(max = 500) String description
 
 ) {
 
