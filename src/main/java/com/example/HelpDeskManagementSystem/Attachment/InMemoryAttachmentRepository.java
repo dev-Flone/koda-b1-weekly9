@@ -40,7 +40,7 @@ public class InMemoryAttachmentRepository implements AttachmentRepository {
 
         return attachments.values()
                 .stream()
-                .filter(attachment -> attachment.getId().equals(ticketId))
+                .filter(attachment -> ticketId.equals(attachment.getTicketId()))
                 .toList();
     }
 

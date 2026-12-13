@@ -60,7 +60,7 @@ public class TicketMapper {
                 categoryMapper.toResponse(ticket.getCategory()),
                 ticket.getPriority(),
                 ticket.getStatus(),
-                Instant.now());
+                ticket.getCreatedAt());
 
     }
 
