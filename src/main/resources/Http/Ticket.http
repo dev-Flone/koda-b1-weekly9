@@ -7,11 +7,24 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "title": "Test",
-    "description": "Testing 002",
-    "reporterName": "Doe",
-    "reporterEmail": "Doe@example.com",
-    "categoryId": 2,
+    "title": "AOP Testing",
+    "description": "Testing execution time aspect",
+    "reporterName": "John",
+    "reporterEmail": "john@example.com",
+    "categoryId": 1,
+    "priority": "HIGH"
+}
+
+### Test CSV Formula Injection
+POST http://localhost:8080/api/tickets
+Content-Type: application/json
+
+{
+    "title": "=HYPERLINK(\"https://example.com\",\"Click Me\")",
+    "description": "Testing CSV Formula Injection",
+    "reporterName": "John",
+    "reporterEmail": "john@example.com",
+    "categoryId": 1,
     "priority": "HIGH"
 }
 
@@ -20,3 +33,115 @@ GET {{baseUrl}}
 
 ### Find by Id
 GET {{baseUrl}}/2
+
+
+### Pagination - Page 0
+GET {{baseUrl}}?page=0&size=10
+
+### Search by title
+GET {{baseUrl}}?search=TEST
+
+### Search by reporter name
+GET {{baseUrl}}?search=John
+
+### Search by reporter email
+GET {{baseUrl}}?search=doe@example.com
+
+### Search by report number
+GET {{baseUrl}}?search=TKT-EBDFCCC8
+
+### Search case insensitive
+GET {{baseUrl}}?search=test
+
+### Filter by category
+GET {{baseUrl}}?categoryId=1
+
+### Filter by priority LOW
+GET {{baseUrl}}?priority=LOW
+
+### Filter by priority HIGH
+GET {{baseUrl}}?priority=HIGH
+
+### Filter by priority CRITICAL
+GET {{baseUrl}}?priority=CRITICAL
+
+### Filter by status OPEN
+GET {{baseUrl}}?status=OPEN
+
+### Filter by status IN_PROGRESS
+GET {{baseUrl}}?status=IN_PROGRESS
+
+### Filter by status RESOLVED
+GET {{baseUrl}}?status=RESOLVED
+
+### Filter by status CLOSED
+GET {{baseUrl}}?status=CLOSED
+
+### Sort by title ASC
+GET {{baseUrl}}?sortBy=title&direction=ASC
+
+### Sort by title DESC
+GET {{baseUrl}}?sortBy=title&direction=DESC
+
+### Sort by priority ASC
+GET {{baseUrl}}?sortBy=priority&direction=ASC
+
+### Sort by createdAt DESC
+GET {{baseUrl}}?sortBy=createdAt&direction=DESC
+
+### Sort by reportNumber ASC
+GET {{baseUrl}}?sortBy=reportNumber&direction=ASC
+
+### Combined query
+GET {{baseUrl}}?search=John&priority=LOW&status=OPEN&sortBy=createdAt&direction=DESC&page=0&size=5
+
+### Invalid page
+GET {{baseUrl}}?page=-1
+
+### Invalid size
+GET {{baseUrl}}?size=0
+
+### Size exceeds maximum
+GET {{baseUrl}}?size=101
+
+### Invalid priority
+GET {{baseUrl}}?priority=URGENT
+
+### Invalid status
+GET {{baseUrl}}?status=PENDING
+
+### Invalid sort field
+GET {{baseUrl}}?sortBy=unknown
+
+### Invalid direction
+GET {{baseUrl}}?direction=SIDEWAYS
+
+
+
+### Export All Tickets
+GET http://localhost:8080/api/tickets/export
+
+### Export by Priority
+GET http://localhost:8080/api/tickets/export?priority=HIGH
+
+### Export with Multiple Filters
+GET http://localhost:8080/api/tickets/export?priority=HIGH&status=OPEN&sortBy=createdAt&direction=DESC
+
+### Export by Search
+GET http://localhost:8080/api/tickets/export?search=network
+
+### Export All Tickets
+GET http://localhost:8080/api/tickets/export
+
+###
+GET http://localhost:8080/api/tickets?page=0&size=100
+
+### TEST CORS
+GET {{baseUrl}}
+Origin: http://localhost:5171
+
+### TEST Prefligh Request
+OPTIONS  {{baseUrl}}
+Origin: http://localhost:5171
+Access-Control-Request-Method: POST 
+Access-Control-Request-Headers: content-type

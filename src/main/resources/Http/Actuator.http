@@ -1,0 +1,16 @@
+@baseUrl=http://localhost:8080/actuator
+
+###
+GET {{baseUrl}}/health
+
+###
+GET {{baseUrl}}/info
+
+###
+GET {{baseUrl}}/metrics
+
+###
+GET {{baseUrl}}/metrics/http.server.requests
+
+###
+GET {{baseUrl}}/prometheus

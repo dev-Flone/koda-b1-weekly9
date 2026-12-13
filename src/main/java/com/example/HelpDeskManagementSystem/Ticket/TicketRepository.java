@@ -13,7 +13,7 @@ public interface TicketRepository {
 
     List<Tickets> findAll();
 
-    boolean existsyReportNumber(String reportNumber);
+    boolean existsByReportNumber(String reportNumber);
 
     void deleteById(Long id);
 

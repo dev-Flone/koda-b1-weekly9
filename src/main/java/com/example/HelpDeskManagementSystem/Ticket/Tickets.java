@@ -17,12 +17,12 @@ public class Tickets {
 
         private Long id;
         private String reportNumber;
-        private String Title;
-        private String Description;
+        private String title;
+        private String description;
         private String reporterName;
         private String reporterEmail;
         private Category category;
-        private Priority Priority;
+        private Priority priority;
         private TicketStatus status;
         private Instant createdAt;
 

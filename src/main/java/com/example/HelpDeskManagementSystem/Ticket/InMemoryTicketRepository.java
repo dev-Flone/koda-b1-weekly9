@@ -56,7 +56,8 @@ public class InMemoryTicketRepository implements TicketRepository {
     public Optional<Tickets> findByReportNumber(String reportNumber) {
         return tickets.values()
                 .stream()
-                .filter(ticket -> ticket.getReportNumber().equalsIgnoreCase(reportNumber))
+                .filter(ticket -> ticket.getReportNumber() != null
+                        && ticket.getReportNumber().equalsIgnoreCase(reportNumber))
                 .findFirst();
     }
 
@@ -68,7 +69,7 @@ public class InMemoryTicketRepository implements TicketRepository {
 
     // Exists by Report Number
     @Override
-    public boolean existsyReportNumber(String reportNumber) {
+    public boolean existsByReportNumber(String reportNumber) {
         return tickets.values()
                 .stream()
                 .anyMatch(ticket -> ticket.getReportNumber().equals(reportNumber));

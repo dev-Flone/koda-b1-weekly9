@@ -1,5 +1,7 @@
 package com.example.HelpDeskManagementSystem.Mapper;
 
+import java.time.Instant;
+
 import org.springframework.stereotype.Component;
 
 import com.example.HelpDeskManagementSystem.Category.Category;
@@ -28,6 +30,7 @@ public class TicketMapper {
         ticket.setCategory(category);
         ticket.setPriority(request.priority());
         ticket.setStatus(TicketStatus.OPEN);
+        ticket.setCreatedAt(Instant.now());
 
         return ticket;
 
@@ -57,7 +60,7 @@ public class TicketMapper {
                 categoryMapper.toResponse(ticket.getCategory()),
                 ticket.getPriority(),
                 ticket.getStatus(),
-                ticket.getCreatedAt());
+                Instant.now());
 
     }
 
